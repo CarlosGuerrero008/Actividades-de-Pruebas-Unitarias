@@ -27,8 +27,11 @@ const PasswordValidator: React.FC = () => {
       <h1 className="text-3xl font-bold mb-6">Validador de Contraseñas</h1>
 
       <div className="mb-6">
-        <label className="block mb-2 text-lg">Contraseña:</label>
+        <label htmlFor="password-input" className="block mb-2 text-lg">
+          Contraseña:
+        </label>
         <input
+          id="password-input"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -39,7 +42,12 @@ const PasswordValidator: React.FC = () => {
 
       <ul className="mb-6 space-y-2 text-lg">
         {requirements.map((req, index) => (
-          <li key={index} className={`flex items-center gap-2 ${req.valid ? "text-green-600" : "text-red-600"}`}>
+          <li
+            key={index}
+            className={`flex items-center gap-2 ${
+              req.valid ? "text-green-600" : "text-red-600"
+            }`}
+          >
             {req.valid ? "✅" : "❌"} {req.label}
           </li>
         ))}
